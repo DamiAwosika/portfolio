@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NBA Playoffs ML Platform — Case Study · Damilola Awosika</title>
+<meta name="description" content="A full-stack machine learning platform predicting NBA playoff outcomes and player stats. Case study: architecture, features, models, and results." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<nav class="nav">
+  <a class="brand" href="index.html" aria-label="Damilola Awosika home">
+    <span class="mark"><span>DA</span></span>
+    Damilola&nbsp;Awosika
+  </a>
+  <div class="nav-links">
+    <a href="index.html#work">Work</a>
+    <a href="index.html#skills">Skills</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+  <div class="nav-tools">
+    <button class="icon-btn" id="appearance-btn" aria-label="Appearance settings" title="Accent color">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+    </button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark / light mode"><span data-theme-icon></span></button>
+    <a class="btn btn-primary" href="https://nba-playoffs-mlhub.up.railway.app/" target="_blank" rel="noopener">Live<span class="arrow">↗</span></a>
+  </div>
+</nav>
+
+<div class="pop" id="appearance-pop">
+  <h5>Accent</h5>
+  <div class="swatches">
+    <span class="swatch" data-h="152" title="Signal green"></span>
+    <span class="swatch" data-h="190" title="Cyan"></span>
+    <span class="swatch" data-h="255" title="Indigo"></span>
+    <span class="swatch" data-h="35" title="Amber"></span>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<header class="cs-hero">
+  <div class="hero-grid-bg"></div>
+  <div class="wrap" style="position:relative;z-index:1;">
+    <a class="cs-back" href="index.html"><span class="arrow">←</span> Back to portfolio</a>
+    <div style="margin-top:26px;" class="reveal">
+      <span class="kicker">Case study · Flagship project</span>
+    </div>
+    <h1 class="reveal d1">NBA Playoffs Prescriptive Analytics Platform</h1>
+    <p class="lead reveal d2">
+      A production-grade ML system — not a notebook — that predicts playoff series outcomes
+      and per-player stat lines, then serves them through an interactive bracket dashboard.
+      Ingestion, a feature store with temporal guardrails, an ensemble of models, and a live UI.
+    </p>
+    <div class="cs-hero-actions reveal d3">
+      <a class="btn btn-primary" href="https://nba-playoffs-mlhub.up.railway.app/" target="_blank" rel="noopener">Open live dashboard<span class="arrow">↗</span></a>
+      <a class="btn" href="https://github.com/DamiAwosika" target="_blank" rel="noopener">View source<span class="arrow">↗</span></a>
+      <a class="btn" href="#demo">Try the predictor<span class="arrow">↓</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== TOC ===================== -->
+<div class="cs-toc">
+  <div class="wrap">
+    <a href="#overview">Overview</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#data">Data</a>
+    <a href="#features">Features</a>
+    <a href="#models">Models</a>
+    <a href="#results">Results</a>
+    <a href="#demo">Live demo</a>
+    <a href="#stack">Stack</a>
+  </div>
+</div>
+
+<!-- ===================== OVERVIEW ===================== -->
+<section class="cs-section" id="overview">
+  <div class="wrap">
+    <span class="kicker reveal">01 — The problem</span>
+    <h2 class="cs-h2 reveal">Most sports models are notebooks. This one runs every night.</h2>
+    <p class="cs-text reveal">
+      Predicting NBA playoff outcomes is hard for reasons that are <b>fundamentally engineering problems</b>:
+      data arrives continuously, rosters change with injuries, and it's dangerously easy to leak future
+      information into a model and fool yourself with great-looking scores.
+    </p>
+    <p class="cs-text reveal">
+      I built an end-to-end platform that handles all of it — automated ingestion from the
+      <span class="inline-code">balldontlie</span> API, a feature store with strict temporal integrity,
+      an ensemble of five game-outcome models plus per-player regression models, and a Flask dashboard
+      where you can click any series to see win probabilities, stat comparisons, and projections.
+    </p>
+    <div class="cs-stats reveal d1">
+      <div class="s"><div class="sv"><span data-count="3941">0</span></div><div class="sl">Games modeled</div></div>
+      <div class="s"><div class="sv"><span data-count="23">0</span></div><div class="sl">Engineered features</div></div>
+      <div class="s"><div class="sv"><span data-count="5">0</span></div><div class="sl">Game-outcome models</div></div>
+      <div class="s"><div class="sv"><span data-count="6">0</span></div><div class="sl">Player-stat targets</div></div>
+      <div class="s"><div class="sv"><span data-count="72" data-suffix="%">0</span></div><div class="sl">Test accuracy</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ARCHITECTURE ===================== -->
+<section class="cs-section" id="architecture">
+  <div class="wrap">
+    <span class="kicker reveal">02 — Architecture</span>
+    <h2 class="cs-h2 reveal">Five stages, cleanly separated.</h2>
+    <p class="cs-text reveal">Raw data and engineered features never mix. Each stage is independent, idempotent, and testable — the way a senior engineer would want it.</p>
+    <div class="arch reveal d1">
+      <div class="arch-step">
+        <div class="as-n">01</div><h4>Ingest</h4>
+        <p>balldontlie API client + idempotent loaders. Re-running never duplicates rows.</p>
+        <span class="as-arrow">→</span>
+      </div>
+      <div class="arch-step">
+        <div class="as-n">02</div><h4>Feature store</h4>
+        <p>Time-lagged rolling form, Elo, head-to-head, player-vs-team — strictly shifted windows.</p>
+        <span class="as-arrow">→</span>
+      </div>
+      <div class="arch-step">
+        <div class="as-n">03</div><h4>Training</h4>
+        <p>LogReg, RF, XGBoost, voting + stacked ensembles. Player regressors per stat.</p>
+        <span class="as-arrow">→</span>
+      </div>
+      <div class="arch-step">
+        <div class="as-n">04</div><h4>Inference</h4>
+        <p>Roster-aware, injury-adjusted prediction service. Loads versioned model bundles.</p>
+        <span class="as-arrow">→</span>
+      </div>
+      <div class="arch-step">
+        <div class="as-n">05</div><h4>Dashboard</h4>
+        <p>Flask + Jinja2 bracket UI with live predictions, deployed on Railway.</p>
+      </div>
+    </div>
+    <div class="callout reveal">
+      <div class="co-tag">⚑ Guardrail · Idempotent ETL</div>
+      <p>Every ingestion script can run twice on the same day and produce the same database — enforced with unique constraints on <span class="inline-code">game_id</span>. A daily cron refreshes results, archives pre-game odds, and regenerates predictions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DATA ===================== -->
+<section class="cs-section" id="data">
+  <div class="wrap">
+    <span class="kicker reveal">03 — The data</span>
+    <h2 class="cs-h2 reveal">Temporal integrity is the whole game.</h2>
+    <p class="cs-text reveal">
+      NBA data is highly temporal. The single most important rule: <b>a feature for a game can only use
+      information available before tip-off</b>. Rolling averages, win streaks, and Elo are all computed on
+      <b>strictly shifted windows</b> — the target game's own stats never leak into its features.
+    </p>
+    <p class="cs-text reveal">
+      The data layer maps raw box scores 1:1 to <span class="inline-code">Game</span> tables, while derived,
+      time-lagged metrics live separately in <span class="inline-code">TeamGameFeature</span>. That separation
+      is what makes the test scores trustworthy instead of fantasy.
+    </p>
+    <div class="callout reveal">
+      <div class="co-tag">⚑ Guardrail · No data leakage</div>
+      <p>Injury-aware too: a player marked <b>out</b> for a game is excluded before aggregation, and each available player's contribution is weighted by their share of a 48-minute game over the last 10 games. Remove a 36-min/g star and the projection drops ~75%; remove an 8-min/g bench player and it barely moves.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURES ===================== -->
+<section class="cs-section" id="features">
+  <div class="wrap">
+    <span class="kicker reveal">04 — Feature engineering</span>
+    <h2 class="cs-h2 reveal">23 features, grouped by signal.</h2>
+    <p class="cs-text reveal">The dominant pattern in this dataset is <b>differentials</b> — how two teams compare — and <b>strength ratings</b>. Player-projection differentials carry the single strongest signal.</p>
+    <div class="feat-groups reveal d1">
+      <div class="feat-group">
+        <h5>Team rolling form</h5>
+        <ul><li>off_roll5</li><li>def_roll5</li><li>net_roll10</li><li>win_pct_roll10</li><li>is_b2b</li></ul>
+      </div>
+      <div class="feat-group">
+        <h5>Differentials</h5>
+        <ul><li>net_rating_diff</li><li>off_rating_diff</li><li>def_rating_diff</li><li>win_pct_diff</li><li>pvt_proj_pts_diff</li><li>rest_advantage</li></ul>
+      </div>
+      <div class="feat-group">
+        <h5>Strength (Elo)</h5>
+        <ul><li>elo_diff</li><li>elo_win_prob</li></ul>
+      </div>
+      <div class="feat-group">
+        <h5>Context</h5>
+        <ul><li>home_home_win_pct_l20</li><li>away_road_win_pct_l20</li><li>h2h_home_win_pct</li><li>home_pvt_proj_pts</li><li>away_pvt_proj_pts</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MODELS ===================== -->
+<section class="cs-section" id="models">
+  <div class="wrap">
+    <span class="kicker reveal">05 — Models</span>
+    <h2 class="cs-h2 reveal">An ensemble, benchmarked honestly.</h2>
+    <p class="cs-text reveal">Five game-outcome models trained on 3,152 games and evaluated on a held-out 789. No single model dominates — calibrated logistic regression is the quiet winner on accuracy and ROC-AUC, which is exactly why an ensemble earns its place.</p>
+
+    <div class="chart-grid">
+      <div class="chart-card reveal">
+        <h4>Model comparison</h4>
+        <div class="ch-sub">held-out test set · accuracy &amp; ROC-AUC</div>
+        <div class="mc-list">
+          <!-- rows -->
+          <div class="mc-row"><div class="mc-name mc-best">LogReg<small>calibrated</small></div><div class="mc-bars">
+            <div class="mc-metric"><span class="mm-lab">Acc</span><span class="mm-track"><span class="mm-fill acc" data-fill="78"></span></span><span class="mm-val">71.7%</span></div>
+            <div class="mc-metric"><span class="mm-lab">AUC</span><span class="mm-track"><span class="mm-fill auc" data-fill="69"></span></span><span class="mm-val">0.769</span></div>
+          </div></div>
+          <div class="mc-row"><div class="mc-name">Stack<small>meta-learner</small></div><div class="mc-bars">
+            <div class="mc-metric"><span class="mm-lab">Acc</span><span class="mm-track"><span class="mm-fill acc" data-fill="74"></span></span><span class="mm-val">71.1%</span></div>
+            <div class="mc-metric"><span class="mm-lab">AUC</span><span class="mm-track"><span class="mm-fill auc" data-fill="69"></span></span><span class="mm-val">0.769</span></div>
+          </div></div>
+          <div class="mc-row"><div class="mc-name">Voting<small>ensemble</small></div><div class="mc-bars">
+            <div class="mc-metric"><span class="mm-lab">Acc</span><span class="mm-track"><span class="mm-fill acc" data-fill="71"></span></span><span class="mm-val">70.6%</span></div>
+            <div class="mc-metric"><span class="mm-lab">AUC</span><span class="mm-track"><span class="mm-fill auc" data-fill="68"></span></span><span class="mm-val">0.768</span></div>
+          </div></div>
+          <div class="mc-row"><div class="mc-name">Random&nbsp;Forest<small>bagged</small></div><div class="mc-bars">
+            <div class="mc-metric"><span class="mm-lab">Acc</span><span class="mm-track"><span class="mm-fill acc" data-fill="72"></span></span><span class="mm-val">70.8%</span></div>
+            <div class="mc-metric"><span class="mm-lab">AUC</span><span class="mm-track"><span class="mm-fill auc" data-fill="66"></span></span><span class="mm-val">0.766</span></div>
+          </div></div>
+          <div class="mc-row"><div class="mc-name">XGBoost<small>boosted</small></div><div class="mc-bars">
+            <div class="mc-metric"><span class="mm-lab">Acc</span><span class="mm-track"><span class="mm-fill acc" data-fill="67"></span></span><span class="mm-val">70.0%</span></div>
+            <div class="mc-metric"><span class="mm-lab">AUC</span><span class="mm-track"><span class="mm-fill auc" data-fill="62"></span></span><span class="mm-val">0.762</span></div>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="chart-card reveal d1">
+        <h4>Feature importance</h4>
+        <div class="ch-sub">permutation importance · Δ log-loss when shuffled</div>
+        <div class="imp-list">
+          <div class="imp-row"><span class="imp-name">pvt_proj_pts_diff</span><span class="imp-track"><span class="imp-fill" data-fill="100"></span></span><span class="imp-val">1.00</span></div>
+          <div class="imp-row"><span class="imp-name">elo_diff</span><span class="imp-track"><span class="imp-fill" data-fill="91"></span></span><span class="imp-val">0.91</span></div>
+          <div class="imp-row"><span class="imp-name">elo_win_prob</span><span class="imp-track"><span class="imp-fill" data-fill="80"></span></span><span class="imp-val">0.80</span></div>
+          <div class="imp-row"><span class="imp-name">net_rating_diff</span><span class="imp-track"><span class="imp-fill" data-fill="31"></span></span><span class="imp-val">0.31</span></div>
+          <div class="imp-row"><span class="imp-name">home_pvt_proj_pts</span><span class="imp-track"><span class="imp-fill" data-fill="27"></span></span><span class="imp-val">0.27</span></div>
+          <div class="imp-row"><span class="imp-name">away_net_roll10</span><span class="imp-track"><span class="imp-fill" data-fill="19"></span></span><span class="imp-val">0.19</span></div>
+          <div class="imp-row"><span class="imp-name">home_net_roll10</span><span class="imp-track"><span class="imp-fill" data-fill="18"></span></span><span class="imp-val">0.18</span></div>
+          <div class="imp-row"><span class="imp-name">home_home_win_pct_l20</span><span class="imp-track"><span class="imp-fill" data-fill="15"></span></span><span class="imp-val">0.15</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESULTS ===================== -->
+<section class="cs-section" id="results">
+  <div class="wrap">
+    <span class="kicker reveal">06 — Results</span>
+    <h2 class="cs-h2 reveal">Well-calibrated, not just accurate.</h2>
+    <p class="cs-text reveal">A model that says "70%" should win about 70% of the time. The reliability curve hugs the diagonal — predicted probabilities map closely to real outcomes, which matters far more than raw accuracy for a probabilistic product.</p>
+
+    <div class="chart-grid">
+      <div class="chart-card reveal">
+        <h4>Calibration curve</h4>
+        <div class="ch-sub">predicted probability vs. actual win rate · closer to dashed = better</div>
+        <canvas id="cal-canvas"></canvas>
+      </div>
+      <div class="chart-card reveal d1">
+        <h4>Confusion matrix</h4>
+        <div class="ch-sub">held-out test set · n = 789 games</div>
+        <div class="cm">
+          <span class="cm-axis"></span>
+          <span class="cm-axis">Pred · Away</span>
+          <span class="cm-axis">Pred · Home</span>
+          <span class="cm-axis" style="writing-mode:vertical-rl;transform:rotate(180deg);">Actual Away</span>
+          <span class="cm-cell correct"><span><span class="cv" data-count="208">0</span><span class="cl">true negative</span></span></span>
+          <span class="cm-cell"><span><span class="cv" data-count="133">0</span><span class="cl">false positive</span></span></span>
+          <span class="cm-axis" style="writing-mode:vertical-rl;transform:rotate(180deg);">Actual Home</span>
+          <span class="cm-cell"><span><span class="cv" data-count="91">0</span><span class="cl">false negative</span></span></span>
+          <span class="cm-cell correct"><span><span class="cv" data-count="352">0</span><span class="cl">true positive</span></span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout reveal">
+      <div class="co-tag">★ Vegas-augmented variant</div>
+      <p>A separate model family is trained only on the slice of games with <b>archived pre-game odds</b>. Closing lines are an extraordinarily strong signal, so test accuracy jumps to <b>~98%</b> — included as a benchmark and reference line, with the honest caveat that it's a much smaller, odds-only sample.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DEMO ===================== -->
+<section class="cs-section" id="demo">
+  <div class="wrap">
+    <span class="kicker reveal">07 — Live demo</span>
+    <h2 class="cs-h2 reveal">Run a matchup yourself.</h2>
+    <p class="cs-text reveal">Pick two teams and the model returns a win probability — the same logistic approach the platform uses, here with representative ratings so it runs entirely in your browser. Toggle home court vs. a neutral Finals site.</p>
+    <div class="pred-wrap reveal d1" id="predictor"></div>
+  </div>
+</section>
+
+<!-- ===================== STACK ===================== -->
+<section class="cs-section" id="stack">
+  <div class="wrap">
+    <span class="kicker reveal">08 — Tech stack</span>
+    <h2 class="cs-h2 reveal">Built to be maintained.</h2>
+    <table class="stack-table reveal d1">
+      <tr><td class="st-layer">Language</td><td class="st-tech">Python 3.10+ · type-hinted · PEP 8</td></tr>
+      <tr><td class="st-layer">ML</td><td class="st-tech">scikit-learn · XGBoost · joblib model bundles</td></tr>
+      <tr><td class="st-layer">Data</td><td class="st-tech">pandas · NumPy · SQLAlchemy 2.0 (SQLite → Postgres-ready)</td></tr>
+      <tr><td class="st-layer">API / Web</td><td class="st-tech">FastAPI · Flask + Jinja2 · vanilla JS dashboard</td></tr>
+      <tr><td class="st-layer">Source</td><td class="st-tech">balldontlie API · idempotent ETL · daily cron</td></tr>
+      <tr><td class="st-layer">Quality</td><td class="st-tech">pytest · leakage &amp; idempotency tests</td></tr>
+      <tr><td class="st-layer">Deploy</td><td class="st-tech">Railway · gunicorn · Procfile</td></tr>
+    </table>
+    <div class="cs-hero-actions reveal" style="margin-top:48px;">
+      <a class="btn btn-primary" href="https://nba-playoffs-mlhub.up.railway.app/" target="_blank" rel="noopener">Open live dashboard<span class="arrow">↗</span></a>
+      <a class="btn" href="https://github.com/DamiAwosika" target="_blank" rel="noopener">View source<span class="arrow">↗</span></a>
+      <a class="btn" href="index.html">Back to portfolio</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="mono">© 2026 <b>Damilola Awosika</b></span>
+    <span class="mono"><b>NBA Playoffs ML Platform</b> · case study</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="charts.js"></script>
+<script src="predictor.js"></script>
+</body>
+</html>

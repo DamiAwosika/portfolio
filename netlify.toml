@@ -1,0 +1,14 @@
+# Netlify config for a static, no-build site
+[build]
+  publish = "."
+
+# Long-cache static assets; HTML stays fresh
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.pdf"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

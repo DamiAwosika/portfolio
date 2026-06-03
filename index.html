@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Damilola Awosika — Data Scientist</title>
+<meta name="description" content="Damilola Awosika — Data Scientist & ML Engineer. BI Analyst at Northwell Health, MS Analytics candidate at Georgia Tech." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .nav-links a.active { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<nav class="nav">
+  <a class="brand" href="#top" aria-label="Damilola Awosika home">
+    <span class="mark"><span>DA</span></span>
+    Damilola&nbsp;Awosika
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-tools">
+    <button class="icon-btn" id="appearance-btn" aria-label="Appearance settings" title="Accent color">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+    </button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark / light mode"><span data-theme-icon></span></button>
+    <a class="btn btn-primary" href="Damilola-Awosika-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="arrow">↗</span></a>
+  </div>
+</nav>
+
+<div class="pop" id="appearance-pop">
+  <h5>Accent</h5>
+  <div class="swatches">
+    <span class="swatch" data-h="152" title="Signal green"></span>
+    <span class="swatch" data-h="190" title="Cyan"></span>
+    <span class="swatch" data-h="255" title="Indigo"></span>
+    <span class="swatch" data-h="35" title="Amber"></span>
+  </div>
+</div>
+
+<span id="top"></span>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="wrap">
+    <div class="hero-status reveal">
+      <span class="dot"></span>
+      Data Scientist &amp; BI Analyst · Building in public
+    </div>
+    <h1 class="reveal d1">
+      Turning complex<br />data into <span class="grad">decisions.</span>
+    </h1>
+    <p class="hero-sub reveal d2">
+      I'm <b>Damilola Awosika</b> — a data scientist who builds the full path
+      from raw data to deployed prediction. Business Intelligence Analyst at <b>Northwell Health</b>,
+      MS Analytics candidate at <b>Georgia Tech</b>.
+    </p>
+    <div class="hero-cta reveal d3">
+      <a class="btn btn-primary" href="nba-case-study.html">View the NBA platform<span class="arrow">↗</span></a>
+      <a class="btn" href="#work">All work</a>
+    </div>
+
+    <div class="hero-readout reveal d4">
+      <div class="stat"><div class="num">72<span class="unit">%</span></div><div class="lab">Game-outcome accuracy</div></div>
+      <div class="stat"><div class="num">0.77</div><div class="lab">Test ROC-AUC</div></div>
+      <div class="stat"><div class="num">3,941</div><div class="lab">Games modeled</div></div>
+      <div class="stat"><div class="num">6</div><div class="lab">Player-stat targets</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section" id="about">
+  <span class="sec-index">01 / ABOUT</span>
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-body reveal">
+        <span class="kicker">Profile</span>
+        <h2 class="section-title">A data scientist who ships the whole pipeline.</h2>
+        <p>
+          I'm passionate about transforming complex data into <b>actionable strategy</b> — and I care
+          as much about the engineering as the modeling. I've built predictive models, scalable data
+          pipelines, and prescriptive analytics platforms across <b>healthcare operations, sports, and
+          real estate</b>, routinely partnering with executive leadership to turn data into decisions.
+        </p>
+        <p>
+          By day I'm a <b>Business Intelligence Analyst in Workforce Planning at Northwell Health</b>,
+          where my forecasting work has driven <b>$475K in annualized savings</b>. By night I'm completing my
+          <b>MS in Analytics at Georgia Tech</b> and building production-grade ML systems — like the
+          NBA playoffs platform below.
+        </p>
+        <div class="about-tags">
+          <span class="tag"><b>+</b> Python</span>
+          <span class="tag"><b>+</b> SQL</span>
+          <span class="tag"><b>+</b> scikit-learn</span>
+          <span class="tag"><b>+</b> XGBoost</span>
+          <span class="tag"><b>+</b> MLOps</span>
+          <span class="tag"><b>+</b> Data viz</span>
+        </div>
+      </div>
+      <div class="portrait-frame reveal d2">
+        <img class="portrait-img" src="assets/damilola.jpg" alt="Damilola Awosika" loading="lazy" />
+        <div class="portrait-cap"><span>DAMILOLA_AWOSIKA.jpg</span><span>NY · USA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ===================== WORK ===================== -->
+<section class="section" id="work">
+  <span class="sec-index">02 / SELECTED WORK</span>
+  <div class="wrap">
+    <span class="kicker reveal">Featured project</span>
+    <h2 class="section-title reveal">Production ML, end to end.</h2>
+    <p class="lead reveal" style="margin-top:18px;">A live platform — not a notebook. Ingestion, a feature store with temporal guardrails, an ensemble of models, and an interactive dashboard.</p>
+
+    <div class="feature-card reveal d1" style="margin-top:48px;">
+      <div class="feature-head">
+        <div>
+          <div class="feature-eyebrow">// flagship · full-stack ML</div>
+          <h3>NBA Playoffs Prescriptive Analytics Platform</h3>
+          <p class="feature-desc">
+            Predicts playoff series outcomes and per-player stat lines (PTS / REB / AST / STL / BLK / TO)
+            with an ensemble of logistic regression, random forest, XGBoost and stacked models — plus a
+            Vegas-augmented variant. Roster-aware, injury-adjusted, and rebuilt nightly.
+          </p>
+          <div class="feature-badges">
+            <span class="badge">Python</span>
+            <span class="badge">scikit-learn</span>
+            <span class="badge">XGBoost</span>
+            <span class="badge">Flask</span>
+            <span class="badge">SQLAlchemy</span>
+            <span class="badge">Railway</span>
+          </div>
+        </div>
+        <div class="feature-preview" aria-hidden="true">
+          <div style="color:var(--muted);margin-bottom:12px;">model · win_prob</div>
+          <div class="pv-row"><span class="pv-team">BOS</span><span class="pv-bar"><span class="pv-fill" data-fill="68"></span></span><span class="pv-pct">68%</span></div>
+          <div class="pv-row"><span class="pv-team">DEN</span><span class="pv-bar"><span class="pv-fill" data-fill="61"></span></span><span class="pv-pct">61%</span></div>
+          <div class="pv-row"><span class="pv-team">OKC</span><span class="pv-bar"><span class="pv-fill" data-fill="74"></span></span><span class="pv-pct">74%</span></div>
+          <div class="pv-row"><span class="pv-team">NYK</span><span class="pv-bar"><span class="pv-fill" data-fill="55"></span></span><span class="pv-pct">55%</span></div>
+        </div>
+      </div>
+      <div class="feature-metrics">
+        <div class="m"><div class="mv">72<span class="unit">%</span></div><div class="ml">Test accuracy</div></div>
+        <div class="m"><div class="mv">0.77</div><div class="ml">ROC-AUC</div></div>
+        <div class="m"><div class="mv">0.194</div><div class="ml">Brier score</div></div>
+        <div class="m"><div class="mv">5</div><div class="ml">Ensemble models</div></div>
+      </div>
+      <div class="feature-head" style="border-bottom:0;border-top:1px solid var(--line-soft);align-items:center;">
+        <div class="feature-actions">
+          <a class="btn btn-primary" href="nba-case-study.html">Read the case study<span class="arrow">↗</span></a>
+          <a class="btn" href="https://nba-playoffs-mlhub.up.railway.app/" target="_blank" rel="noopener">Live dashboard<span class="arrow">↗</span></a>
+          <a class="btn" href="https://github.com/DamiAwosika" target="_blank" rel="noopener">Source<span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Second project -->
+    <div class="feature-card reveal d2" style="margin-top:24px;">
+      <div class="feature-head">
+        <div>
+          <div class="feature-eyebrow">// project · predictive analytics</div>
+          <h3>Predictive Lead Generation for Architectural Services</h3>
+          <p class="feature-desc">
+            A market-intelligence engine for Banji Architects (with Georgia Tech). Ingests and synthesizes
+            17M+ NYC public records into a master dataset, then ranks high-potential leads and forecasts
+            resolution timelines with staged classification and regression models — delivered through a
+            Streamlit dashboard that automated a manual research process.
+          </p>
+          <div class="feature-badges">
+            <span class="badge">Python</span>
+            <span class="badge">Classification</span>
+            <span class="badge">Regression</span>
+            <span class="badge">Streamlit</span>
+            <span class="badge">NYC Open Data</span>
+          </div>
+        </div>
+      </div>
+      <div class="feature-metrics">
+        <div class="m"><div class="mv">$115<span class="unit">K</span></div><div class="ml">Revenue generated</div></div>
+        <div class="m"><div class="mv">7</div><div class="ml">Client acquisitions</div></div>
+        <div class="m"><div class="mv">17<span class="unit">M+</span></div><div class="ml">Records synthesized</div></div>
+        <div class="m"><div class="mv">3</div><div class="ml">NYC datasets (DOB·LPC·PLUTO)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ===================== SKILLS ===================== -->
+<section class="section" id="skills">
+  <span class="sec-index">03 / CAPABILITIES</span>
+  <div class="wrap">
+    <span class="kicker reveal">Toolkit</span>
+    <h2 class="section-title reveal">What I work with.</h2>
+    <div class="skills-grid reveal d1" style="margin-top:44px;">
+      <div class="skill-col">
+        <div class="sc-head"><span class="sc-idx">01</span><h4>Languages &amp; Data</h4></div>
+        <ul>
+          <li>Python</li><li>SQL</li><li>pandas / NumPy</li><li>SQLAlchemy</li><li>R</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <div class="sc-head"><span class="sc-idx">02</span><h4>Machine Learning</h4></div>
+        <ul>
+          <li>scikit-learn</li><li>XGBoost</li><li>Random Forest</li><li>ARIMA</li><li>Clustering</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <div class="sc-head"><span class="sc-idx">03</span><h4>Engineering &amp; MLOps</h4></div>
+        <ul>
+          <li>ETL pipelines</li><li>Flask / Streamlit</li><li>GCP (Cloud Run)</li><li>SQL Server / PostgreSQL</li><li>Automated retraining</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <div class="sc-head"><span class="sc-idx">04</span><h4>Analytics &amp; BI</h4></div>
+        <ul>
+          <li>Tableau</li><li>Power BI</li><li>Matplotlib / Seaborn</li><li>Statistical modeling</li><li>Stakeholder reporting</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ===================== EXPERIENCE + EDUCATION ===================== -->
+<section class="section" id="experience">
+  <span class="sec-index">04 / BACKGROUND</span>
+  <div class="wrap">
+    <div class="two-col">
+      <div class="reveal">
+        <span class="kicker">Experience</span>
+        <h2 class="section-title" style="font-size:clamp(26px,3.4vw,38px);">Where I've worked</h2>
+        <div class="tl">
+          <div class="tl-item current">
+            <div class="tl-when">JAN 2025 — PRESENT</div>
+            <div class="tl-role">BI Analyst, Workforce Planning</div>
+            <div class="tl-org">Northwell Health · <span class="mono">Lake Success, NY</span></div>
+            <div class="tl-desc">
+              <ul>
+                <li>Architected a prescriptive staffing system advising executive leadership on regional strategy — mitigating staffing risks before they reach patient care.</li>
+                <li>Built Python forecasting (XGBoost, ARIMA, RF) on KPI volatility, shifting leadership from reactive reporting to proactive planning, and a consulting framework securing <b>$475K</b> in annualized savings.</li>
+                <li>Engineered a pairwise skill-similarity engine scoring <b>4,000+ job titles</b> across a 100,000+ employee system (TF-IDF weighted Jaccard), served via dashboards on GCP Cloud Run.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-when">JUL 2023 — DEC 2024</div>
+            <div class="tl-role">Operations Analyst, Supply Distribution</div>
+            <div class="tl-org">Northwell Health · <span class="mono">Lake Success, NY</span></div>
+            <div class="tl-desc">
+              <ul>
+                <li>Engineered a Python forecasting engine standardizing a <b>$34.7M</b> monthly inventory, driving a <b>98% in-stock rate</b> via automated safety-stock recalibration.</li>
+                <li>Built scalable data infrastructure (Pandas, SQLAlchemy, SQL Server) and a regex-based Outlook ingestion pipeline that eliminated <b>99%</b> of manual reporting latency.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <span class="kicker">Education</span>
+        <h2 class="section-title" style="font-size:clamp(26px,3.4vw,38px);">What I've studied</h2>
+        <div class="tl">
+          <div class="tl-item current">
+            <div class="tl-when">EXPECTED DEC 2026 · GPA 3.7</div>
+            <div class="tl-role">M.S. Analytics — Computational Data</div>
+            <div class="tl-org">Georgia Institute of Technology · <span class="mono">Atlanta, GA</span></div>
+            <div class="tl-desc">
+              <ul>
+                <li>Data Mining &amp; Statistical Learning, Analytics Modeling, Computing for Data Analysis, Data Visualization.</li>
+                <li>Applying coursework directly to production ML systems like the NBA platform.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-when">B.S.</div>
+            <div class="tl-role">B.S. Public Health Science</div>
+            <div class="tl-org">University of Maryland · <span class="mono">College Park, MD</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ===================== CONTACT ===================== -->
+<section class="section contact" id="contact">
+  <span class="sec-index">05 / CONTACT</span>
+  <div class="wrap">
+    <span class="kicker reveal" style="justify-content:center;">Get in touch</span>
+    <h2 class="reveal d1" style="margin-top:22px;">Let's talk data,<br /><span class="grad">models, and ideas.</span></h2>
+    <p class="lead reveal d2" style="margin:24px auto 0;text-align:center;">I'm always happy to connect with fellow data and ML practitioners, swap notes on projects, or chat about interesting problems. Reach out anytime.</p>
+    <div class="contact-links reveal d3">
+      <a class="contact-link" href="https://www.linkedin.com/in/dami-awosika-a07527234/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
+      <a class="contact-link" href="https://github.com/DamiAwosika" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5.99.11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></svg>
+        GitHub
+      </a>
+      <a class="contact-link" href="mailto:damiawosika4l@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 6 9-6"/></svg>
+        Email
+      </a>
+      <a class="contact-link" href="Damilola-Awosika-Resume.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M12 11v6M9 14l3 3 3-3"/></svg>
+        Résumé
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="wrap">
+    <span class="mono">© 2026 <b>Damilola Awosika</b></span>
+    <span class="mono">Designed &amp; built from scratch · <b>Space Grotesk / IBM Plex</b></span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
