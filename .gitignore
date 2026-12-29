@@ -13,3 +13,8 @@ node_modules/
 
 # Netlify
 .netlify/
+
+# Source projects: used to build the site, never published from this repo
+/nba/
+/NBA_Style_Matchups/
+/prescriptive_lead_generator/

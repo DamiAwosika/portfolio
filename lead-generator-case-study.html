@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>document.documentElement.classList.add("js");</script>
+    <title>Prescriptive Lead Generator | Damilola Awosika</title>
+    <meta name="description" content="A lead-scoring platform for an NYC architecture firm: 400K+ properties under building-code enforcement, 5.4M+ violation records, narrowed to a 17K-lead outreach queue." />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Damilola Awosika" />
+    <meta property="og:title" content="Prescriptive Lead Generator" />
+    <meta property="og:description" content="A lead-scoring platform for an NYC architecture firm: 400K+ properties under building-code enforcement, 5.4M+ violation records, narrowed to a 17K-lead outreach queue." />
+    <meta property="og:url" content="https://damiawosika.netlify.app/lead-generator-case-study.html" />
+    <meta property="og:image" content="https://damiawosika.netlify.app/assets/share-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#050a12" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 29 8.5v15L16 31 3 23.5v-15z' fill='%23eaaa00'/%3E%3Cpath d='M16 8.5 22.5 12.25v7.5L16 23.5 9.5 19.75v-7.5z' fill='%23050a12'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+    <script defer src="vendor/gsap.min.js"></script>
+    <script defer src="vendor/ScrollTrigger.min.js"></script>
+    <script type="module" src="js/site.js"></script>
+  </head>
+  <body class="case-page">
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="nav-sentinel" id="top"></div>
+
+    <header class="nav">
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 29 8.5v15L16 31 3 23.5v-15z" /></svg>Damilola Awosika</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="nav-resume" href="Damilola-Awosika-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <header class="case-head wrap">
+        <div>
+        <p class="when">Consulting, Nov 2025 to present. Began as Georgia Tech applied analytics practicum work</p>
+        <h1>Prescriptive Lead Generator</h1>
+        <p class="lead">
+          New York City publishes every building violation it issues. Some of them only an architect can fix.
+          I built the platform that tells a small architecture firm which owners to call first.
+        </p>
+        <p class="note">This is a private client tool, so there is no public code or demo. Nothing on this page identifies a property or an owner.</p>
+        </div>
+        <dl class="figures stack">
+          <div><dt>properties under active enforcement, ranked</dt><dd data-count>400K+</dd></div>
+          <div><dt>violation records</dt><dd data-count>5.4M+</dd></div>
+          <div><dt>leads in the outreach queue</dt><dd data-count>17K</dd></div>
+          <div><dt>ROC-AUC, weakly supervised classifier</dt><dd data-count>0.79</dd></div>
+        </dl>
+      </header>
+
+      <section class="lab" data-module="city" aria-labelledby="city-title">
+        <div class="lab-view">
+          <div class="lab-stage">
+            <img class="lab-poster" src="assets/scene-city.webp" width="1400" height="900" alt="3D map of New York City made of columns, tallest in Brooklyn and Queens" />
+            <canvas role="img" aria-label="Interactive 3D map of New York City. The borough buttons beside it give the totals."></canvas>
+            <div class="pins" aria-hidden="true"></div>
+            <p class="lab-hint needs-live">Drag to rotate. Hover or tap a square to read it.</p>
+          </div>
+        </div>
+        <div class="lab-side">
+          <h2 id="city-title">Where the leads are</h2>
+          <p>Each column is a 600-meter square of the city.</p>
+          <p class="no-gl-note">The interactive 3D view needs WebGL, which is off or unavailable in this browser. The picture shows the same data, and the key figures are in the text and tables on this page.</p>
+          <div class="readout needs-live" id="city-readout" aria-live="polite"><b>All five boroughs</b><span>Brooklyn and Queens hold most of the qualified leads.</span></div>
+          <div class="group needs-live" role="group" aria-label="Column height">
+            <span class="group-label">Column height</span>
+            <button class="chip" type="button" data-measure value="leads" aria-pressed="true">Lead density</button>
+            <button class="chip" type="button" data-measure value="properties" aria-pressed="false">Property density</button>
+          </div>
+          <div class="group needs-live" role="group" aria-label="Borough">
+            <span class="group-label">Borough</span>
+            <button class="chip" type="button" data-borough value="-1" aria-pressed="true">All five</button>
+              <button class="chip" type="button" data-borough value="0" aria-pressed="false">Bronx</button>
+              <button class="chip" type="button" data-borough value="1" aria-pressed="false">Brooklyn</button>
+              <button class="chip" type="button" data-borough value="2" aria-pressed="false">Manhattan</button>
+              <button class="chip" type="button" data-borough value="3" aria-pressed="false">Queens</button>
+              <button class="chip" type="button" data-borough value="4" aria-pressed="false">Staten Island</button>
+              </div>
+          <table class="data-table">
+            <thead><tr><th scope="col">Borough</th><th scope="col">Share of qualified leads</th></tr></thead>
+            <tbody><tr><th scope="row">Brooklyn</th><td>43%</td></tr><tr><th scope="row">Queens</th><td>30%</td></tr><tr><th scope="row">Bronx</th><td>16%</td></tr><tr><th scope="row">Manhattan</th><td>5%</td></tr><tr><th scope="row">Staten Island</th><td>5%</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <div class="wrap">
+        <p class="note">Heights show relative density, from 0 to 10, not counts. Levels follow a square-root scale, and very sparse squares aren't mapped. Shares are rounded, so they add up to 99%.</p>
+      </div>
+
+      <section class="case wrap case-split">
+        <h2 data-reveal>Need is not the same as fit</h2>
+        <div class="prose" data-reveal>
+          <p>The obvious ranking is by how much trouble a building is in. It gives you the wrong list.</p>
+          <p>
+            100 violations at a public-housing portfolio scores high on need and is useless as a lead. A small firm
+            can't win that work. So the platform asks two questions: does this property need an architect,
+            and is it a job this firm could take on?
+          </p>
+          <p>Any property that fails is marked with the reason, not deleted, so the firm can see why it was set aside.</p>
+        </div>
+      </section>
+
+      <section class="case band" data-module="funnel" aria-labelledby="funnel-title">
+        <div class="wrap">
+          <h2 id="funnel-title">From 400K+ properties to 17K leads</h2>
+          <div class="funnel" style="margin-top: 40px">
+            <div class="funnel-field">
+              <svg class="needs-js" viewBox="0 0 484 416" role="img" aria-label="A field of hexagons, each about 1% of the properties, emptying as each check is applied"></svg>
+              <div class="readout needs-js" id="funnel-readout" aria-live="polite" style="margin-top: 24px">Choose a step to see what it removes.</div>
+              <p class="actions needs-js" style="margin-top: 16px"><button class="chip" type="button" id="funnel-play">Play from the start</button></p>
+            </div>
+            <ol class="funnel-steps">
+              <li><button class="funnel-step" type="button" data-share="100" data-why="More than 400,000 properties. Each hexagon is about 1% of them."><span>All properties under enforcement</span><b>100%</b><i style="--v: 100"></i></button></li>
+              <li><button class="funnel-step" type="button" data-share="71" data-why="The biggest cut. These properties have violations, but none that are both active and architectural, such as unsafe-building or zoning orders."><span>No active violation an architect could resolve</span><b>71%</b><i style="--v: 71"></i></button></li>
+              <li><button class="funnel-step" type="button" data-share="16" data-why="Old violations with nothing new behind them."><span>No recent enforcement</span><b>16%</b><i style="--v: 16"></i></button></li>
+              <li><button class="funnel-step" type="button" data-share="4" data-why="Plenty of need, wrong fit. A small practice will not win an institutional portfolio."><span>Too large for a small firm</span><b>4%</b><i style="--v: 4"></i></button></li>
+              <li><button class="funnel-step" type="button" data-share="3" data-why="Someone is already on the job."><span>Architect already engaged</span><b>3%</b><i style="--v: 3"></i></button></li>
+              <li><button class="funnel-step" type="button" data-share="1" data-why="Violations have piled up for years without the owner acting on them."><span>Chronic multi-year backlog</span><b>1%</b><i style="--v: 1"></i></button></li>
+              <li><button class="funnel-step" type="button" data-share="0" data-why="Too few to fill a hexagon."><span>Government-owned</span><b>under 0.1%</b><i style="--v: 0"></i></button></li>
+              <li><button class="funnel-step kept" type="button" data-share="4" data-why="What is left is the outreach queue: about 17K leads, ranked."><span>Qualified</span><b>4%</b><i style="--v: 4"></i></button></li>
+            </ol>
+          </div>
+          <p class="note">Each property is counted once, under its primary reason, with the largest cuts first. Shares are rounded, so they don't add up to exactly 100%.</p>
+        </div>
+      </section>
+
+      <section class="case wrap case-split">
+        <h2 data-reveal>Three systems, three vocabularies</h2>
+        <div class="prose" data-reveal>
+          <p>
+            The violations come from three separate city systems, and each describes the same problems in its own words. One
+            uses short codes, one uses plain categories, one uses device and compliance codes.
+          </p>
+          <p>
+            An early version understood only the short codes. It silently treated a large share of construction violations as
+            irrelevant, and nothing crashed. The only symptom was that very little of the data looked architectural.
+          </p>
+          <p>Every number downstream depends on mapping those three vocabularies onto one.</p>
+        </div>
+      </section>
+
+      <section class="case band">
+        <div class="wrap">
+          <h2 data-reveal>What does the ranking</h2>
+          <ol class="verdicts" style="margin-top: 48px">
+            <li data-reveal><h3>Reading the inspectors <span>1.5M+ narratives, nine signals</span></h3><p>A violation's code often says less than the inspector's own note. A rules-based text layer looks for nine signals, such as illegal conversions, stop-work orders and work without a permit. It favors precision, because a wrong claim in a sales call is worse than a missed one. It is now the top-weighted feature in the lead score.</p></li>
+            <li data-reveal><h3>A classifier for architect need <span>ROC-AUC 0.79 on held-out properties</span></h3><p>A gradient-boosted model learns which violation profiles look like properties that brought in an architect. Whether an architect is already on file is left out of the features, because that would give away the label.</p></li>
+            <li data-reveal><h3>A survival model <span>Informational only</span></h3><p>I first tried to predict how long violations take to resolve using only resolved ones, which is biased: the slow ones are still open. A right-censored Cox model fixed the bias, but its discrimination is weak, so it stays out of the ranking.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="case wrap case-split">
+        <h2 data-reveal>What it doesn't prove</h2>
+        <div class="prose" data-reveal>
+          <p>
+            No public record says "this owner hired an architect because of this violation". The classifier's label is a
+            stand-in: an architect engaged on a filing. It is not an observed sale, and 0.79 should be read that way.
+          </p>
+          <p>The firm can now track who it has contacted. Recording which of those owners become clients is what would make a true conversion model possible.</p>
+        </div>
+      </section>
+
+      <section class="case wrap case-split">
+        <h2 data-reveal>How it runs</h2>
+        <ul class="points prose" data-reveal>
+          <li>An idempotent pipeline in three layers: raw records, one cleaned violation table, one scored row per property.</li>
+          <li>A containerized Flask and Plotly app on Google Cloud Run, behind a login.</li>
+          <li>Outreach tracked in Firestore, with owner-level deduplication.</li>
+        </ul>
+      </section>
+
+      <section class="case wrap" aria-labelledby="next-title">
+        <h2 id="next-title">Other projects</h2>
+        <div class="next">
+          <a href="nba-case-study.html" data-tilt><img src="assets/scene-elo.webp" alt="" width="1400" height="900" loading="lazy" /><span>NBA Playoffs Prescriptive Analytics Platform</span></a>
+          <a href="nba-style-case-study.html" data-tilt><img src="assets/scene-style-map.webp" alt="" width="1400" height="900" loading="lazy" /><span>Style Archetypes and Matchup Effects in the NBA</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p>&copy; 2026 Damilola Awosika</p>
+        <p><a href="index.html">Back to the home page</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

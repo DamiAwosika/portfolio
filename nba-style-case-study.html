@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>document.documentElement.classList.add("js");</script>
+    <title>Style Archetypes and Matchup Effects in the NBA | Damilola Awosika</title>
+    <meta name="description" content="Do some NBA playing styles beat others once you know how good both teams are? 26 seasons, 31,254 games, a real but tiny rock-paper-scissors cycle, and one data leak." />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Damilola Awosika" />
+    <meta property="og:title" content="Style Archetypes and Matchup Effects in the NBA" />
+    <meta property="og:description" content="Do some NBA playing styles beat others once you know how good both teams are? 26 seasons, 31,254 games, a real but tiny rock-paper-scissors cycle, and one data leak." />
+    <meta property="og:url" content="https://damiawosika.netlify.app/nba-style-case-study.html" />
+    <meta property="og:image" content="https://damiawosika.netlify.app/assets/share-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#050a12" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 29 8.5v15L16 31 3 23.5v-15z' fill='%23eaaa00'/%3E%3Cpath d='M16 8.5 22.5 12.25v7.5L16 23.5 9.5 19.75v-7.5z' fill='%23050a12'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+    <script defer src="vendor/gsap.min.js"></script>
+    <script defer src="vendor/ScrollTrigger.min.js"></script>
+    <script type="module" src="js/site.js"></script>
+  </head>
+  <body class="case-page">
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="nav-sentinel" id="top"></div>
+
+    <header class="nav">
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 29 8.5v15L16 31 3 23.5v-15z" /></svg>Damilola Awosika</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="nav-resume" href="Damilola-Awosika-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <header class="case-head wrap">
+        <div>
+        <p class="when">Georgia Tech, Computational Data Analytics, Oct to Dec 2026. Solo project</p>
+        <h1>Style Archetypes and Matchup Effects in the NBA</h1>
+        <p class="lead">
+          Fans say some teams are just a bad matchup. I tested it: once you account for how good two teams
+          are, does how they play help predict who wins?
+        </p>
+        <p class="actions">
+          <a class="btn btn-main" href="#wheel">See who beats whom</a>
+          <a class="btn" href="https://github.com/DamiAwosika/Style-Archetypes-and-Matchup-Effects-in-NBA" target="_blank" rel="noopener">Code on GitHub</a>
+        </p>
+        </div>
+        <dl class="figures stack">
+          <div><dt>seasons, 2000-01 to 2025-26</dt><dd data-count>26</dd></div>
+          <div><dt>team-seasons</dt><dd data-count>776</dd></div>
+          <div><dt>regular-season games</dt><dd data-count>31,254</dd></div>
+          <div><dt>playoff games, in 390 series</dt><dd data-count>2,156</dd></div>
+        </dl>
+      </header>
+
+      <section class="lab" data-module="style-map" aria-labelledby="map-title">
+        <div class="lab-view">
+          <div class="lab-stage">
+            <img class="lab-poster" src="assets/scene-style-map.webp" width="1400" height="900" alt="3D cloud of 776 points, one per NBA team-season, colored by playing-style archetype" />
+            <canvas role="img" aria-label="Interactive 3D map of 776 NBA team-seasons by playing style. The controls beside it give the same readings."></canvas>
+            <div class="pins" aria-hidden="true"></div>
+            <p class="lab-hint needs-live">Drag to rotate. Hover or tap a point to read it.</p>
+          </div>
+        </div>
+        <div class="lab-side">
+          <h2 id="map-title">Every team since 2000, by how it played</h2>
+          <p>Each point is one team in one season. Points close together played alike.</p>
+          <p class="no-gl-note">The interactive 3D view needs WebGL, which is off or unavailable in this browser. The picture shows the same data, and the key figures are in the text and tables on this page.</p>
+          <ul class="legend"><li><span class="swatch" style="--c: var(--arch-0)"></span>Mid-range methodical: 135</li><li><span class="swatch" style="--c: var(--arch-1)"></span>Paint &amp; post grinders: 195</li><li><span class="swatch" style="--c: var(--arch-2)"></span>Rim-and-three sprinters: 86</li><li><span class="swatch" style="--c: var(--arch-3)"></span>Perimeter ball-movers: 194</li><li><span class="swatch" style="--c: var(--arch-4)"></span>Rim-attacking bruisers: 166</li></ul>
+          <div class="readout needs-live" id="style-readout" aria-live="polite"><b>All archetypes</b><span>776 team-seasons</span></div>
+          <div class="field needs-live"><label for="style-team">Find a team</label><select id="style-team"><option value="">All teams</option></select></div>
+          <div class="field needs-live"><label for="style-season">Season</label><select id="style-season"></select></div>
+          <div class="group needs-live" role="group" aria-label="Color by">
+            <span class="group-label">Color by</span>
+            <button class="chip" type="button" data-tint value="archetype" aria-pressed="true">Archetype</button>
+            <button class="chip" type="button" data-tint value="net" aria-pressed="false">Net rating</button>
+          </div>
+          <div id="net-legend" hidden><div class="ramp"></div><div class="ramp-ends"><span>−10 or worse</span><span>0</span><span>+10 or better</span></div></div>
+          <div class="group needs-live" role="group" aria-label="Show">
+            <span class="group-label">Show</span>
+            <button class="chip" type="button" data-filter value="all" aria-pressed="true">All five</button>
+              <button class="chip" type="button" data-filter value="0" aria-pressed="false"><span class="swatch" style="--c: var(--arch-0)"></span>Mid-range methodical (135)</button>
+              <button class="chip" type="button" data-filter value="1" aria-pressed="false"><span class="swatch" style="--c: var(--arch-1)"></span>Paint &amp; post grinders (195)</button>
+              <button class="chip" type="button" data-filter value="2" aria-pressed="false"><span class="swatch" style="--c: var(--arch-2)"></span>Rim-and-three sprinters (86)</button>
+              <button class="chip" type="button" data-filter value="3" aria-pressed="false"><span class="swatch" style="--c: var(--arch-3)"></span>Perimeter ball-movers (194)</button>
+              <button class="chip" type="button" data-filter value="4" aria-pressed="false"><span class="swatch" style="--c: var(--arch-4)"></span>Rim-attacking bruisers (166)</button>
+              </div>
+        </div>
+      </section>
+      <div class="wrap">
+        <p class="note">
+          The axes are the first three principal components of ten style features, such as pace, shot locations and
+          assist rate, each measured against that season's league. They explain 22.5%, 22.0% and 12.1% of the variation in style. Net rating is
+          points scored minus points allowed per 100 possessions.
+        </p>
+      </div>
+
+      <section class="case wrap">
+        <h2 data-reveal>Three hypotheses, three straight answers</h2>
+        <ol class="verdicts" style="margin-top: 48px">
+          <li data-reveal><h3>Style is separate from quality <span>Mostly supported</span></h3><p>The five archetypes explain about 9% of the variation in net rating. All ten style features together explain about 37%, cross-validated. Good teams come in every style.</p></li>
+          <li data-reveal><h3>Style matchups help predict games <span>Real, but too small to use</span></h3><p>There is a rock-paper-scissors cycle among the five archetypes (likelihood-ratio p = 0.017, permutation p = 0.020). It moves a typical game by about 1.3 points of win probability and never by more than about 4. In a walk-forward backtest over 21 seasons it added nothing meaningful.</p></li>
+          <li data-reveal><h3>Matchups matter more in the playoffs <span>Not supported</span></h3><p>I expected the playoffs to magnify style matchups. The effect shrinks instead.</p></li>
+        </ol>
+      </section>
+
+      <section class="case band" id="wheel" data-module="wheel">
+        <div class="wrap">
+          <h2>Rock, paper, scissors, jump shot</h2>
+          <p class="lead" style="margin-top: 18px">Two equally strong teams on a neutral floor should be a coin flip. This is how far style tilts it.</p>
+          <div class="wheel-layout needs-js" style="margin-top: 40px">
+            <div class="wheel">
+              <svg viewBox="0 0 620 583" aria-hidden="true"><defs><marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10z" style="fill: context-stroke; stroke: none; opacity: 1"/></marker></defs></svg>
+            <button class="wheel-node" type="button" aria-pressed="false" style="--c: var(--arch-0)"><span class="swatch"></span>Mid-range methodical</button>
+            <button class="wheel-node" type="button" aria-pressed="false" style="--c: var(--arch-1)"><span class="swatch"></span>Paint &amp; post grinders</button>
+            <button class="wheel-node" type="button" aria-pressed="false" style="--c: var(--arch-2)"><span class="swatch"></span>Rim-and-three sprinters</button>
+            <button class="wheel-node" type="button" aria-pressed="false" style="--c: var(--arch-3)"><span class="swatch"></span>Perimeter ball-movers</button>
+            <button class="wheel-node" type="button" aria-pressed="false" style="--c: var(--arch-4)"><span class="swatch"></span>Rim-attacking bruisers</button>
+            </div>
+            <div id="wheel-readout" aria-live="polite"></div>
+          </div>
+          <div class="scroll-x" style="margin-top: 48px">
+            <table class="data-table matrix" id="matrix">
+              <caption><span>Change in the row team's win probability against the column team, in percentage points</span></caption>
+              <thead><tr><td></td><th scope="col">Mid-range methodical</th><th scope="col">Paint &amp; post grinders</th><th scope="col">Rim-and-three sprinters</th><th scope="col">Perimeter ball-movers</th><th scope="col">Rim-attacking bruisers</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Mid-range methodical</th><td data-v="0">0</td><td data-v="-1.55" class="minus">−1.55</td><td data-v="3.84" class="plus">+3.84</td><td data-v="-0.48" class="minus">−0.48</td><td data-v="-1.82" class="minus">−1.82</td></tr>
+              <tr><th scope="row">Paint &amp; post grinders</th><td data-v="1.55" class="plus">+1.55</td><td data-v="0">0</td><td data-v="-2.64" class="minus">−2.64</td><td data-v="1.15" class="plus">+1.15</td><td data-v="-0.06" class="minus">−0.06</td></tr>
+              <tr><th scope="row">Rim-and-three sprinters</th><td data-v="-3.84" class="minus">−3.84</td><td data-v="2.64" class="plus">+2.64</td><td data-v="0">0</td><td data-v="2.4" class="plus">+2.40</td><td data-v="-1.19" class="minus">−1.19</td></tr>
+              <tr><th scope="row">Perimeter ball-movers</th><td data-v="0.48" class="plus">+0.48</td><td data-v="-1.15" class="minus">−1.15</td><td data-v="-2.4" class="minus">−2.40</td><td data-v="0">0</td><td data-v="3.06" class="plus">+3.06</td></tr>
+              <tr><th scope="row">Rim-attacking bruisers</th><td data-v="1.82" class="plus">+1.82</td><td data-v="0.06" class="plus">+0.06</td><td data-v="1.19" class="plus">+1.19</td><td data-v="-3.06" class="minus">−3.06</td><td data-v="0">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Style is a continuous cloud. The archetypes are regions I drew on that map, not natural clusters, so treat the names as shorthand.</p>
+        </div>
+      </section>
+
+      <section class="case wrap case-split">
+        <div class="prose" data-reveal>
+          <h2>How big is it?</h2>
+          <p>Small enough that you would never notice it from the stands. Playing at home is worth about ten points of win probability. The typical style matchup is worth about one.</p>
+        </div>
+        <div class="bars" data-reveal role="img" aria-label="Points of win probability: home court about 10, largest style matchup about 4, typical style matchup about 1.3">
+          <div class="bar-row"><span>Home court, equal teams</span><b>about 10</b><i style="--v: 100; --c: var(--metal)"></i></div>
+          <div class="bar-row"><span>Largest style matchup</span><b>about 4</b><i style="--v: 40"></i></div>
+          <div class="bar-row"><span>Typical style matchup</span><b>about 1.3</b><i style="--v: 13"></i></div>
+          <p class="note">Points of win probability.</p>
+        </div>
+      </section>
+
+      <section class="case band">
+        <div class="wrap case-split">
+          <h2 data-reveal>The leak</h2>
+          <div class="prose" data-reveal>
+            <p>
+              At first XGBoost beat everything in the regular season and nothing in the playoffs. That pattern was the clue.
+              Full-season statistics include the game you're trying to predict, so the model was reading a little of the
+              answer. Playoff games aren't in those numbers, so there the advantage disappeared.
+            </p>
+            <p>
+              I rebuilt every strength and box-score feature with the game in question left out. XGBoost's edge vanished.
+              Plain margin of victory plus home court matched or beat Elo, XGBoost and every style model I built.
+            </p>
+            <p>Catching that was the most useful thing I learned from the project.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case wrap case-split">
+        <div class="prose" data-reveal>
+          <h2>Then the Knicks won</h2>
+          <p>
+            I re-ran the 2026 playoffs from the opening bracket: 20,000 simulated runs, checked against an exact
+            calculation. Oklahoma City was the favorite in both main models.
+          </p>
+          <p>
+            The Knicks won it. Every model had given them between 3.2% and 3.8%. One bracket is one draw, so
+            a result like that doesn't make the models wrong. It does show how much luck a title takes.
+          </p>
+          <p>I'm from New York, and that championship was one of the happiest things I've lived through as a fan. Every model I built had it as a long shot.</p>
+        </div>
+        <figure data-reveal>
+          <h3 class="chart-title">Title odds before the 2026 playoffs</h3>
+          <div class="bars" role="img" aria-label="Oklahoma City 50.7% under the strength model and 52.0% under the archetype model; New York 3.2% to 3.8% across all models">
+            <div class="bar-row"><span>Oklahoma City Thunder <small>strength model</small></span><b>50.7%</b><i style="--v: 50.7; --c: var(--metal)"></i></div>
+            <div class="bar-row"><span>Oklahoma City Thunder <small>archetype model</small></span><b>52.0%</b><i style="--v: 52; --c: var(--metal)"></i></div>
+            <div class="bar-row"><span>New York Knicks, champions <small>highest and lowest across every model; bar shows the highest</small></span><b>3.2% to 3.8%</b><i style="--v: 3.8"></i></div>
+          </div>
+          <figcaption class="note">Bars run from 0 to 100%.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case wrap case-split">
+        <h2 data-reveal>What this can't tell you</h2>
+        <ul class="points prose" data-reveal>
+          <li>Style here is a season average, and teams change during the year.</li>
+          <li>The features describe offense only. A team's defensive style is a likely place for real matchup effects.</li>
+          <li>With 2,156 playoff games I can rule out a large playoff effect, not a small one.</li>
+        </ul>
+      </section>
+
+      <section class="case wrap" aria-labelledby="next-title">
+        <h2 id="next-title">Other projects</h2>
+        <div class="next">
+          <a href="nba-case-study.html" data-tilt><img src="assets/scene-elo.webp" alt="" width="1400" height="900" loading="lazy" /><span>NBA Playoffs Prescriptive Analytics Platform</span></a>
+          <a href="lead-generator-case-study.html" data-tilt><img src="assets/scene-city.webp" alt="" width="1400" height="900" loading="lazy" /><span>Prescriptive Lead Generator</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p>&copy; 2026 Damilola Awosika</p>
+        <p><a href="index.html">Back to the home page</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
